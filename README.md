@@ -89,9 +89,56 @@ sha256sum DAISY_VAC_E_Back_v2.0.0.hex
 
 | 버전 | 게시일 | FRONT | BACK |
 |---|---|---|---|
+| [v4.0.0](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/tag/v4.0.0) | 2026-12-28 | [hex](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v4.0.0/DAISY_VAC_E_Front_v4.0.0.hex) · [bin](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v4.0.0/DAISY_VAC_E_Front_v4.0.0.bin) · [elf](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v4.0.0/DAISY_VAC_E_Front_v4.0.0.elf) | [hex](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v4.0.0/DAISY_VAC_E_Back_v4.0.0.hex) · [bin](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v4.0.0/DAISY_VAC_E_Back_v4.0.0.bin) · [elf](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v4.0.0/DAISY_VAC_E_Back_v4.0.0.elf) |
 | [v3.0.0](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/tag/v3.0.0) | 2026-10-07 | [hex](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v3.0.0/DAISY_VAC_E_Front_v3.0.0.hex) · [bin](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v3.0.0/DAISY_VAC_E_Front_v3.0.0.bin) · [elf](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v3.0.0/DAISY_VAC_E_Front_v3.0.0.elf) | [hex](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v3.0.0/DAISY_VAC_E_Back_v3.0.0.hex) · [bin](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v3.0.0/DAISY_VAC_E_Back_v3.0.0.bin) · [elf](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v3.0.0/DAISY_VAC_E_Back_v3.0.0.elf) |
 | [v2.0.0](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/tag/v2.0.0) | 2026-08-08 | [hex](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v2.0.0/DAISY_VAC_E_Front_v2.0.0.hex) · [bin](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v2.0.0/DAISY_VAC_E_Front_v2.0.0.bin) · [elf](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v2.0.0/DAISY_VAC_E_Front_v2.0.0.elf) | [hex](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v2.0.0/DAISY_VAC_E_Back_v2.0.0.hex) · [bin](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v2.0.0/DAISY_VAC_E_Back_v2.0.0.bin) · [elf](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v2.0.0/DAISY_VAC_E_Back_v2.0.0.elf) |
 | [v1.0.0](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/tag/v1.0.0) | 2026-08-06 | [hex](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v1.0.0/DAISY_VAC_E_Front_v1.0.0.hex) · [bin](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v1.0.0/DAISY_VAC_E_Front_v1.0.0.bin) · [elf](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v1.0.0/DAISY_VAC_E_Front_v1.0.0.elf) | [hex](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v1.0.0/DAISY_VAC_E_Back_v1.0.0.hex) · [bin](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v1.0.0/DAISY_VAC_E_Back_v1.0.0.bin) · [elf](https://github.com/pjy4617/DAISY_VAC_E-firmware/releases/download/v1.0.0/DAISY_VAC_E_Back_v1.0.0.elf) |
+
+<details>
+<summary><b>v4.0.0</b> 상세 노트</summary>
+
+### 변경 사항
+
+- **진공 센서 값의 중앙값 필터와 지수평균 필터를 삭제했습니다.** 1 ms 안에서 8번 읽어 평균 내는 처리만 남습니다.
+  솔레노이드를 전환한 뒤 진공 값이 90 % 까지 따라오는 시간이 약 91~94 ms 에서 65~69 ms 로 줄었습니다 (FRONT 보드 실측).
+- SDO `0x2000`(필터 세기 설정)은 사전에 남아 있지만 값을 써도 동작이 달라지지 않습니다.
+- SDO `0x100A`(소프트웨어 버전)가 `4.0` 으로 읽힙니다.
+- FRONT 는 실제 보드에서 동작을 확인했습니다. BACK 은 빌드만 확인했습니다.
+
+### 빌드 정보
+
+| 항목 | 값 |
+|---|---|
+| 소스 커밋 | `65575cd (dirty)` (`main`) |
+| 빌드 프리셋 | `Debug-Front` (FRONT) / `Debug-Back` (BACK) |
+| 빌드 시각 | 2026-12-28 15:15:59 KST |
+| 타깃 MCU | STM32F405RGT6 |
+| EtherCAT ESC | LAN9252 |
+| 툴체인 | GCC: (GNU Tools for STM32 14.3.rel1.20251027-0700) 14.3.1 20250623 |
+
+### 산출물 (SHA-256)
+
+| 파일 | 크기 | SHA-256 |
+|---|---:|---|
+| `DAISY_VAC_E_Front_v4.0.0.elf` | 1.5M | `b5c72e7e63be405691fe12f1fb153668ca090689a5760c88b32a8702dd885764` |
+| `DAISY_VAC_E_Back_v4.0.0.elf` | 1.5M | `4ca292db42a8774fc4e9a163aeef1698bde75c10c582471dd8b6ea72caf4582a` |
+| `DAISY_VAC_E_Front_v4.0.0.bin` | 41.5K | `63833628989925b3eb9569b5323aed355f5aa63f01df81a274db5abc744c31e6` |
+| `DAISY_VAC_E_Back_v4.0.0.bin` | 42.0K | `9387982fe57126e6802fcce673d542fd5a657025bd1bc9b93f9bf59a9f642fc8` |
+| `DAISY_VAC_E_Front_v4.0.0.hex` | 116.8K | `c011a89c3d02a1d7012e33e04dd3e7aa0efdec63949e526a40e78fd4ec49710c` |
+| `DAISY_VAC_E_Back_v4.0.0.hex` | 118.2K | `80943aa57e4c6962ca320c8af4f0d6978f757e8859b0ba51a55111bdf4c38011` |
+
+### 플래시
+
+```bash
+# BACK 보드
+STM32_Programmer_CLI --connect port=swd --download DAISY_VAC_E_Back_v4.0.0.hex -hardRst -rst --start
+# FRONT 보드
+STM32_Programmer_CLI --connect port=swd --download DAISY_VAC_E_Front_v4.0.0.hex -hardRst -rst --start
+```
+
+> FRONT/BACK 바이너리는 I/O 매핑이 다릅니다. 보드에 맞는 파일을 사용하세요.
+
+</details>
 
 <details>
 <summary><b>v3.0.0</b> 상세 노트</summary>
